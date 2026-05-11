@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "FloatDeck - Pro Productivity",
+  "short_name": "FloatDeck",
+  "version": "0.9.5",
+  "description": "Transform any browser tab into a floating, resizable mini-app window. Ultimate multitasking for creators and pros.",
+  "homepage_url": "https://clarques.github.io/floatdeck-app/",
+  "permissions": [
+    "storage",
+    "tabs",
+    "windows",
+    "scripting",
+    "system.memory",
+    "system.display",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "i18n.js",
+        "popup.js",
+        "icons/icon-16.png",
+        "icons/icon-48.png",
+        "icons/icon-128.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

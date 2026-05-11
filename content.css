@@ -1,0 +1,321 @@
+#float-deck-trigger-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 2147483647;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+#float-deck-trigger {
+    width: 44px;
+    height: 44px;
+    background: #1e1e1e;
+    color: #ececf1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0.6;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#float-deck-trigger:hover {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+    background: #252525;
+    color: #fff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.fd-hover-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.fd-hover-menu.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#fd-open-deck-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    color: #a78bfa;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+#fd-open-deck-btn:hover {
+    background: #a78bfa;
+    color: #fff;
+}
+
+/* Float Control Bar Styles */
+#float-control-bar {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 32px;
+    background: #1e1e1e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2147483647;
+    color: #ececf1;
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+    backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0 0 12px 12px;
+    padding: 0 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+#float-control-bar.collapsed {
+    transform: translateX(-50%) translateY(-32px);
+    padding: 0;
+    border-radius: 0;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.fcb-content {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: 0.3s;
+}
+
+#float-control-bar.collapsed .fcb-content {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fcb-trigger {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 18px;
+    background: #1e1e1e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#float-control-bar:not(.collapsed) .fcb-trigger {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.fcb-trigger:hover {
+    height: 22px;
+    background: #252525;
+}
+
+.fcb-trigger svg {
+    color: #9b9b9b;
+    transition: 0.3s;
+}
+
+.fcb-trigger:hover svg {
+    color: white;
+    transform: scale(1.1);
+}
+
+.fcb-actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 4px;
+}
+
+.fcb-btn {
+    background: transparent;
+    border: none;
+    color: #9b9b9b;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.fcb-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.fcb-btn.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Primary Deck Button Highlight */
+#fcb-deck {
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    margin: 0 2px;
+    color: white;
+    transform: translateY(-1px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#fcb-deck:hover {
+    background: #0a0a0a;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+#fcb-deck:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+#fcb-deck svg {
+    color: #fff;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+/* Dropdown Menu Styles */
+.fcb-dropdown-container {
+    position: relative;
+    display: flex;
+}
+
+.fcb-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #252525;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 4px;
+    display: none;
+    flex-direction: column;
+    min-width: 140px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    z-index: 2147483647;
+}
+
+/* Invisible bridge to prevent hover loss */
+.fcb-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: transparent;
+}
+
+.fcb-dropdown-container:hover .fcb-dropdown-menu {
+    display: flex;
+}
+
+.fcb-dropdown-item {
+    background: transparent;
+    border: none;
+    color: #9b9b9b;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.fcb-dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+/* Page Layout Fixes - No more margin-top as requested */
+html.float-deck-active {
+    /* Removed margin-top to save screen space */
+}
+
+body.float-deck-active header[style*="fixed"], 
+body.float-deck-active .fixed-top,
+body.float-deck-active [class*="Header-fixed"] {
+    /* Removed top adjustment */
+}
+
+/* Main Widget Styling */
+#float-deck-main-widget {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    width: 320px; /* Matched to popup.html */
+    height: 444px; /* 420px + 24px handle */
+    background: #1e1e1e; /* Lighter gray */
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    z-index: 2147483647;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: move;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.main-widget-handle {
+    height: 24px;
+    background: #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#float-deck-main-widget iframe {
+    flex: 1;
+    pointer-events: auto;
+}
+
+/* Ensure iframe doesn't intercept drag start if we click the padding */
+#float-deck-main-widget:active {
+    opacity: 0.9;
+}

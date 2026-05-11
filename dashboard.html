@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloatDeck Central | Master Control</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <div class="logo-text">Float<span>Deck</span><span style="font-family: 'Dancing Script', cursive; font-size: 0.7rem; color: #fff; transform: rotate(-12deg); display: inline-block; margin-left: 5px;">Beta</span></div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Workspace Menu -->
+                <div class="nav-menu">
+                    <button class="menu-header active" data-section="workspace">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon"><path d="M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zM14 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6zM4 16a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2zM14 16a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2z"></path></svg>
+                        <span class="menu-text" data-i18n="workspaceTitle">Workspace</span>
+                    </button>
+                </div>
+
+                <!-- Layout Engine Menu -->
+                <div class="nav-menu">
+                    <button class="menu-header" data-section="layout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                        <span class="menu-text" data-i18n="layoutEngineTitle">Layout Engine</span>
+                    </button>
+                </div>
+
+                <!-- App Library Menu -->
+                <div class="nav-menu">
+                    <button class="menu-header" data-section="library">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        <span class="menu-text" data-i18n="libraryTitle">App Library</span>
+                        <span class="pro-badge-mini" style="font-size: 8px; background: rgba(167, 139, 250, 0.2); color: var(--accent-purple); padding: 1px 4px; border-radius: 4px; margin-left: 5px;">PRO</span>
+                    </button>
+                </div>
+
+                <!-- Settings Menu -->
+                <div class="nav-menu">
+                    <button class="menu-header" data-section="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        <span class="menu-text" data-i18n="settingsTitle">Settings</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer" style="padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; border-top: 1px solid var(--glass-border); position: relative; overflow: visible;">
+                <div class="feedback-container" style="position: relative; width: 100%; display: flex; justify-content: center; padding: 5px 0;">
+                    <a href="mailto:klarkzdev@gmail.com?subject=FloatDeck Beta Feedback" class="feedback-link" data-i18n="betaFeedback" style="color: var(--accent-purple); text-decoration: none; font-size: 11px; font-weight: 700; opacity: 0.8; transition: 0.2s; cursor: help; padding: 6px 12px; border: 1px solid rgba(167, 139, 250, 0.3); border-radius: 8px; background: rgba(167, 139, 250, 0.05); display: inline-block;">Beta Feedback</a>
+                    <div class="feedback-popup" style="position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%) translateY(10px); width: 200px; background: #151515; border: 1px solid var(--accent-purple); border-radius: 10px; padding: 12px; font-size: 11px; color: var(--text-dim); line-height: 1.4; pointer-events: none; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 10px 30px rgba(167, 139, 250, 0.2); z-index: 9999; backdrop-filter: blur(10px); text-align: center;">
+                        <span data-i18n="feedbackTooltip">Thanks for testing! 🚀 Share your ideas for new features, improvements or adjustments. Your feedback is vital!</span>
+                        <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border-width: 6px; border-style: solid; border-color: var(--accent-purple) transparent transparent transparent;"></div>
+                    </div>
+                </div>
+                <style>
+                    .feedback-container:hover .feedback-popup { 
+                        opacity: 1 !important; 
+                        visibility: visible !important;
+                        transform: translateX(-50%) translateY(0) !important; 
+                    }
+                    .feedback-link:hover { 
+                        opacity: 1 !important; 
+                        background: rgba(167, 139, 250, 0.15) !important; 
+                        border-color: var(--accent-purple) !important;
+                    }
+                </style>
+                <a href="https://clarques.github.io/floatdeck-app/#privacy" target="_blank" style="color: var(--text-dim); text-decoration: none; font-size: 10px; opacity: 0.6; transition: 0.2s;">Privacy & Terms</a>
+                <div class="lang-toggle-group" style="display: flex; background: rgba(0,0,0,0.2); padding: 4px; border-radius: 20px; border: 1px solid var(--glass-border); width: 100%; max-width: 100px;">
+                    <button id="toggle-en" class="lang-switch-btn" style="flex: 1; border: none; background: none; color: var(--text-dim); padding: 4px 0; border-radius: 16px; cursor: pointer; font-size: 0.65rem; font-weight: 700; transition: all 0.3s;">EN</button>
+                    <button id="toggle-pt" class="lang-switch-btn" style="flex: 1; border: none; background: none; color: var(--text-dim); padding: 4px 0; border-radius: 16px; cursor: pointer; font-size: 0.65rem; font-weight: 700; transition: all 0.3s;">PT</button>
+                </div>
+                <div class="version-info" style="font-size: 0.65rem; color: var(--text-dim); opacity: 0.4;">v0.9.5</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <h2 data-i18n="activeMiniatures">Active Miniatures</h2>
+                </div>
+                <div class="header-right">
+                    <div class="system-stats" style="display: flex; flex-direction: column; align-items: flex-end; min-width: 200px;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 4px;">
+                            <span class="label" data-i18n="systemRam">System RAM:</span>
+                            <span id="system-memory">--</span>
+                        </div>
+                        <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; display: flex;">
+                            <div id="memory-bar" style="width: 0%; height: 100%; background: #10b981; transition: width 0.3s ease;"></div>
+                            <div id="app-memory-bar" style="width: 0%; height: 100%; background: var(--accent-purple); transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Toolbar -->
+            <div id="toolbar-container" class="toolbar-container">
+                <!-- Buttons will be injected via JS based on active section -->
+            </div>
+
+            <div id="float-grid" class="float-grid mode-external">
+                <!-- Grid items will be injected here -->
+                <div class="empty-state">
+                    <div class="empty-icon">📂</div>
+                    <p data-i18n="noActiveMiniatures">No active miniatures. Float a tab to begin.</p>
+                </div>
+            </div>
+
+            <!-- Layout Simulator -->
+            <div id="layout-simulator" style="display: none; flex-direction: column; gap: 20px;">
+                <div class="simulator-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 data-i18n="layoutEngineTitle">Layout Engine</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="simulatorSubtitle">Drag and drop windows to organize your layout.</p>
+                    </div>
+                    <div id="monitor-selector" style="display: flex; gap: 8px;">
+                        <!-- Monitor buttons will be injected here -->
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 24px; align-items: flex-start;">
+                    <!-- Presets Sidebar -->
+                    <div class="presets-sidebar" style="width: 240px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <h4 style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em;" data-i18n="savedLayouts">Saved Layouts</h4>
+                            <div id="saved-layouts-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto;">
+                                <!-- Layouts injected here -->
+                            </div>
+                        </div>
+                        <button id="save-current-layout" class="action-btn primary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; padding: 12px 16px; border-radius: 10px; font-size: 0.85rem; letter-spacing: 0.02em;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px; height:18px;"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                            <span data-i18n="saveLayout">Save Layout</span>
+                            <span class="pro-badge-mini" style="font-size: 8px; background: rgba(0,0,0,0.2); color: #fff; padding: 1px 4px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">PRO</span>
+                        </button>
+                    </div>
+
+                    <!-- Simulator Main -->
+                    <div class="simulator-screen" style="flex: 1;">
+                        <div id="simulator-grid" class="simulator-grid">
+                            <!-- Grid slots -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" style="display: none; padding: 2rem; max-width: 800px;">
+                <div class="settings-card" style="background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+                    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        <span data-i18n="generalSettings">General Settings</span>
+                    </h3>
+                    
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <div style="font-weight: 600;" data-i18n="language">Language</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="languageDesc">Choose your preferred interface language.</div>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button id="lang-pt" class="monitor-btn">🇧🇷 Português</button>
+                            <button id="lang-en" class="monitor-btn">🇺🇸 English</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0;">
+                        <div>
+                            <div style="font-weight: 600;" data-i18n="themeMode">Theme Mode</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="themeModeDesc">Toggle between Light and Dark interface.</div>
+                        </div>
+                        <button id="theme-toggle" class="monitor-btn" style="min-width: 120px;" data-i18n="darkMode">🌙 Dark Mode</button>
+                    </div>
+
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <div style="font-weight: 600;" data-i18n="defaultZoom">Default Miniature Zoom</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="defaultZoomDesc">Automatically scale content to fit better.</div>
+                        </div>
+                        <select id="default-zoom" class="monitor-btn" style="min-width: 120px;">
+                            <option value="1.0">100% (Standard)</option>
+                            <option value="0.9">90%</option>
+                            <option value="0.8">80%</option>
+                            <option value="0.7">70%</option>
+                        </select>
+                    </div>
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <div style="font-weight: 600;" data-i18n="dbManagement">Database Management</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);"><span data-i18n="dbManagementDesc">Clear all saved layouts and library apps.</span> Current Size: <span id="storage-size">--</span></div>
+                        </div>
+                        <button id="clear-database" class="monitor-btn" style="min-width: 120px; border-color: #ef4444; color: #ef4444;" data-i18n="clearDatabase">Clear Database</button>
+                    </div>
+
+                    <div class="setting-item" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 600;">System Diagnostics</div>
+                                <div style="font-size: 0.8rem; color: var(--text-dim);">Encountered a bug? Copy system logs to help us fix it.</div>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button id="copy-logs" class="monitor-btn">📋 Copy Logs</button>
+                                <a href="mailto:klarkzdev@gmail.com?subject=FloatDeck Bug Report" class="monitor-btn" style="text-decoration: none; color: var(--accent-purple); border-color: var(--accent-purple);">🐞 Report a Bug</a>
+                            </div>
+                        </div>
+                        <div id="log-status" style="font-size: 0.7rem; color: #10b981; display: none;">Logs copied to clipboard!</div>
+                    </div>
+
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <div style="font-weight: 600;" data-i18n="resetTutorial">Reset Tutorial</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Watch the onboarding guide again.</div>
+                        </div>
+                        <button id="reset-tutorial" class="monitor-btn" style="min-width: 120px;">🔄 Reset Guide</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Library View -->
+            <div id="library-view" style="display: none; padding: 1rem;">
+                <div id="library-grid" class="float-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+                    <!-- Saved apps will be injected here -->
+                </div>
+                <div id="library-empty" class="empty-state" style="display: none;">
+                    <div class="empty-icon">📁</div>
+                    <p data-i18n="libraryEmpty">Your library is empty. Save windows to access them quickly here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Save Layout</h3>
+                <button id="modal-close-btn" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message" style="margin-bottom: 12px; font-size: 0.9rem; color: var(--text-dim);">Enter a name for your current layout:</p>
+                <input type="text" id="modal-input" class="modal-input" placeholder="My Productivity Layout">
+            </div>
+            <div class="modal-footer">
+                <button id="modal-cancel" class="action-btn secondary">Cancel</button>
+                <button id="modal-confirm" class="action-btn primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Overlay -->
+    <div id="tutorial-overlay" class="modal-overlay" style="display: none; background: transparent; backdrop-filter: none; pointer-events: none; justify-content: center; align-items: center; padding: 20px;">
+        <div class="modal-content" style="max-width: 400px; text-align: center; border: 2px solid var(--accent-purple); box-shadow: 0 0 50px rgba(167, 139, 250, 0.15); pointer-events: auto; background: rgba(15, 15, 15, 0.95); backdrop-filter: none;">
+            <div class="tutorial-icon" style="font-size: 3rem; margin-bottom: 1.2rem;">🚀</div>
+            <h2 id="tut-title" style="margin-bottom: 1rem; color: #fff; font-size: 1.5rem;"></h2>
+            <p id="tut-text" style="color: var(--text-dim); line-height: 1.6; margin-bottom: 2rem; font-size: 1rem;"></p>
+            <div style="display: flex; gap: 12px;">
+                <button id="tut-skip" class="action-btn secondary" style="flex: 1; padding: 12px;">Skip</button>
+                <button id="tut-next" class="action-btn primary" style="flex: 2; padding: 12px;"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
